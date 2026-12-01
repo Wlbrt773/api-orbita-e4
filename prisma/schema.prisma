@@ -30,6 +30,6 @@ model User {
   password        String
   createAt        DateTime @default(now())
 
-  @@map("useres)
+  @@map("users")
 }
 
