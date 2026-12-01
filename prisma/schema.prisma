@@ -13,13 +13,22 @@ datasource db {
 }
 
 model Animal{
-  id String @id @default(uuid())
-  nome String
-  raca String
-  especie String
-  tipoAnimal String
-  idade Int
-  genero String
-  cover String @default("https://placehold.co/300x450?text=No+Cover")
-
+  id              String @id @default(uuid())
+  nome            String
+  raca            String
+  especie         String
+  tipoAnimal      String
+  idade           Int
+  genero          String
+  cover           String @default("https://placehold.co/300x450?text=No+Cover")
 }
+model User {
+  id              String @id @default(uuid())
+  name            String
+  email           String @unique
+  password        String
+  createAt        DateTime @default(now())
+
+  @@map("useres)
+}
+
