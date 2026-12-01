@@ -22,6 +22,7 @@ model Animal{
   genero          String
   cover           String @default("https://placehold.co/300x450?text=No+Cover")
 }
+
 model User {
   id              String @id @default(uuid())
   name            String
