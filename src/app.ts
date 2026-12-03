@@ -20,6 +20,7 @@ app.get("/", (req: Request, res: Response) => {
 });
 
 app.use(animalRoutes);
+app.use(authRoutes);
 
 //Inicia o servidor na porta 3000
 app.listen(3000, () => {
