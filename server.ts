@@ -24,7 +24,7 @@ async function inicializarServidor(){
 
         //Atualização da mensagem de conexão com o banco de dados para refletir o tipo de banco ativo
         app.listen(porta, () => {
-        console.log("Servidor em execução na porta ${porta} utilizando [${dbType.toUpperCase()}]... ");
+        console.log(`Servidor em execução na porta ${porta} utilizando [${dbType.toUpperCase()}]...`);
         });
 
     } catch (erro) {

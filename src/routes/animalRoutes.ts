@@ -12,7 +12,7 @@ import { PostgresAnimalRepository } from "../repositories/PostgresAnimalReposito
 import { validarDados } from "../middlewares/dataValidator.js";
 
 //IMPORTA OS SCHEMAS DO ZOD (VALIDADOR)
-import { criarAnimalValidator, atualizarAnimalValidator} from "../validators/petValidator.js";
+import { criarAnimalValidator, atualizarAnimalValidator } from "../validators/petValidator.js";
 
 //INICIALIZAR O GERENCIADOR DE ROTAS EXPRESS
 const router = Router();

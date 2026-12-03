@@ -1,5 +1,5 @@
 //IMPORTAÇÕES BANCO DE DADOS E REPOSITÓRIO
-import prisma from = "../config/dbConnectPostgres.js";
+import prisma from "../config/dbConnectPostgres.js";
 import type { createUserDTO, IUserRepository, UserData } from "./IUserRepository.js";
 
 //IMPORTAÇÕES ENTIDADE
