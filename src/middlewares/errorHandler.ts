@@ -1,13 +1,13 @@
 import type { Request, Response, NextFunction } from "express";
 import { ZodError } from "zod";
 import { AppErrors } from "../errors/appErrors.js";
-import { request } from "http";
+
 
 interface ErrorResponseBody{
     mensagem:string;
     erros?: Array<{
         campo: string;
-        mensage:string;
+        mensagem:string;
     }>;
 }
 

@@ -3,9 +3,25 @@ import type { Request, Response } from "express";
 import animalRoutes from "./routes/animalRoutes.js";
 import swaggerUi from "swagger-ui-express";
 import { swaggerDocument } from "./docs/swagger.js";
+import cors from "cors";
+import helmet from "helmet";
 import { notFoundHandler, errorHandler } from "./middlewares/errorHandler.js";
 
 const app = express();
+
+app.use(helmet());
+
+const allowedOrigins = process.env.CORS_ORIGIN
+    ?process.env.CORS_ORIGIN.split(",").map((origin) => origin.trim()): "*";
+
+app.use(
+    cors({
+        origin: allowedOrigins,
+        methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+        allowedHeaders: ["Content-Type", "Authorization"],
+    })
+);
+
 
 //MIDDLEWARE
 app.use(express.json());
