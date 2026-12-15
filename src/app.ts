@@ -3,6 +3,7 @@ import type { Request, Response } from "express";
 import animalRoutes from "./routes/animalRoutes.js";
 import swaggerUi from "swagger-ui-express";
 import { swaggerDocument } from "./docs/swagger.js";
+import { notFoundHandler, errorHandler } from "./middlewares/errorHandler.js";
 
 const app = express();
 
@@ -24,5 +25,8 @@ app.use(animalRoutes);
 app.listen(3000, () => {
     console.log("Servidor em execução na porta 3000");
 });
+
+app.use(notFoundHandler);
+app.use(errorHandler);
 
 export default app;

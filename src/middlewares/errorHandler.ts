@@ -21,7 +21,7 @@ interface PrismaError{
 export function notFoundHandler( req: Request, res: Response, next: NextFunction):void{
     next(new AppErrors(`rota não encontrada: $(req.method} ${req.originalUrl}`, 404))
 }
-export function erroHandler(err:unknown, req: Request, res: Response, next: NextFunction): void{
+export function errorHandler(err:unknown, req: Request, res: Response, next: NextFunction): void{
     if(err instanceof AppErrors){
         res.status(err.statusCode).json({
             mensagem: err.message
@@ -68,5 +68,54 @@ export function erroHandler(err:unknown, req: Request, res: Response, next: Next
 
             return;
         }
+
+        if(prismaErr.code === "P2025") {
+            res.status(404).json({
+            mensagem: "Registro não encontrado no banco de dados."
+            }satisfies ErrorResponseBody);
+
+            return;
+        }
+
+        if(prismaErr.code === "P2003") {
+            res.status(400).json({
+            mensagem: "Operação inválida: referência a um registro inexistente."
+            }satisfies ErrorResponseBody);
+
     }
+            return;
+
+        if(
+            prismaErr.code === "P2023" ||
+            prismaErr.name === "PrismaClientValidationError"
+        ){
+            res.status(400).json({
+                mensagem: "Formato de identificador ou paramêtro inválido"
+            } satisfies ErrorResponseBody);
+
+            return;
+        }
+
+        if(prismaErr.name === "TokenExpiredError"){
+            res.status(401).json({
+                mensagem: "Token expirado. Faça login novamente."
+            } satisfies ErrorResponseBody);
+
+            return;
+        }
+
+        if(prismaErr.name === "JsonWebToken"){
+            res.status(401).json({
+                mensagem: "Token de autenticação inválido."
+            } satisfies ErrorResponseBody);
+
+            return;
+        }
+    }
+
+    console.error("[ERRO NÃO TRATADO]:", err);
+
+    res.status(500).json({
+        mensagem: "Erro interno do servidor."
+    } satisfies ErrorResponseBody);
 }
