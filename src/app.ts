@@ -3,6 +3,7 @@ import type { Request, Response } from "express";
 import animalRoutes from "./routes/animalRoutes.js";
 import swaggerUi from "swagger-ui-express";
 import { swaggerDocument } from "./docs/swagger.js";
+import authRoutes from "./routes/authRoutes.js";
 import cors from "cors";
 import helmet from "helmet";
 import { notFoundHandler, errorHandler } from "./middlewares/errorHandler.js";
