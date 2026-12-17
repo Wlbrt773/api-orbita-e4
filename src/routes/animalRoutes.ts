@@ -36,7 +36,7 @@ router.get("/animais/:id", (req, res) => animalController.buscarPorId(req, res))
 router.post("/animais", validarDados(criarAnimalValidator), animalController.cadastrar);
 router.put("/animais/:id", validarDados(atualizarAnimalValidator), animalController.atualizar);
 router.patch("/animais/:id", validarDados(atualizarAnimalValidator), animalController.atualizarParcial);
-router.delete("/animais/:id", (req, res) => animalController.remover(req, res));
+router.delete("/animais/:id", (req, res) => animalController.remover(req as any, res));
 
 //EXPORTA AS ROTAS CONFIGURADAS PARA SEREM USADAS NO APP.TS
 

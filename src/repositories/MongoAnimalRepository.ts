@@ -36,14 +36,30 @@ export class MongoAnimalRepository implements IAnimalRepository {
                     ...(dados.cover !== undefined ? { cover: dados.cover } : {}),
                 });
     }
+// Certifique-se de que NÃO há nenhuma linha "atualizar(...);" antes desta:
+async atualizar(id: string, dados: AnimalDTO): Promise<AnimalDTO[]> {
+    const atualizado = await Animal.findByIdAndUpdate(
+        id,
+        { $set: dados },
+        { new: true }
+    ).lean();
 
-    async atualizar(id: string, dados: AnimalDTO) {
-        return await Animal.findByIdAndUpdate(
-            id,
-            {$set: dados},
-            {new: true}
-        );
+    if (!atualizado) {
+        return [];
     }
+
+    return [{
+        id: atualizado._id.toString(),
+        nome: atualizado.nome,
+        tipoAnimal: atualizado.tipoAnimal,
+        especie: atualizado.especie,
+        raca: atualizado.raca,
+        genero: atualizado.genero,
+        idade: atualizado.idade,
+        cover: atualizado.cover
+    }];
+}
+
 
     async atualizarParcial(id: string, dados: Partial<AnimalDTO>) {
         return await Animal.findByIdAndUpdate(
