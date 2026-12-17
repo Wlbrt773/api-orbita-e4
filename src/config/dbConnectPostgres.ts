@@ -10,7 +10,7 @@ const connectionString = process.env.POSTGRE_URL;
 
 const pool = new PG.Pool ({ connectionString});
 const adapter = new PrismaPg(pool);
-const prisma = new PrismaClient ({adapter});
+const basePrisma = new PrismaClient ({adapter});
 const prisma = basePrisma.$extends({
     query:{
         animal:{

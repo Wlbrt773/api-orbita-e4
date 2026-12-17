@@ -5,7 +5,7 @@ export class AppErrors extends Error{
 
     constructor(mensagem: string, statusCode = 400){
         super(mensagem);
-        this.statusCode = statuscode;
+        this.statusCode = statusCode;
         this.isOperation = true;
 
         this.name = "AppErrors";
